@@ -1,0 +1,72 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ss: <http://inf528.gsu.edu.tr/solar-system#> .
+
+ss:CelestialBody a rdfs:Class ;
+    rdfs:label "CelestialBody" ;
+    rdfs:comment "Any natural astronomical object in the Solar System" .
+
+ss:DwarfPlanet a rdfs:Class ;
+    rdfs:label "DwarfPlanet" ;
+    rdfs:comment "A planetary-mass body that has not cleared its orbital neighborhood" ;
+    rdfs:subClassOf ss:CelestialBody .
+
+ss:Moon a rdfs:Class ;
+    rdfs:label "Moon" ;
+    rdfs:comment "A natural satellite orbiting a planet" ;
+    rdfs:subClassOf ss:CelestialBody .
+
+ss:Planet a rdfs:Class ;
+    rdfs:label "Planet" ;
+    rdfs:comment "A major planet orbiting the Sun" ;
+    rdfs:subClassOf ss:CelestialBody .
+
+ss:Region a rdfs:Class ;
+    rdfs:label "Region" ;
+    rdfs:comment "A spatial zone of the Solar System defined by heliocentric distance" .
+
+ss:SpaceMission a rdfs:Class ;
+    rdfs:label "SpaceMission" ;
+    rdfs:comment "A crewed or robotic spacecraft mission exploring the Solar System" .
+
+ss:Star a rdfs:Class ;
+    rdfs:label "Star" ;
+    rdfs:comment "A luminous sphere of plasma held together by gravity" ;
+    rdfs:subClassOf ss:CelestialBody .
+
+ss:EXPLORED a rdf:Property ;
+    rdfs:label "EXPLORED" ;
+    rdfs:comment "Exploration of a celestial body by a space mission" ;
+    rdfs:domain ss:SpaceMission ;
+    rdfs:range ss:CelestialBody .
+
+ss:INDIRECTLY_LOCATED_IN a rdf:Property ;
+    rdfs:label "INDIRECTLY_LOCATED_IN" ;
+    rdfs:comment "Inferred spatial region membership derived from Moon ORBITS Planet and Planet LOCATED_IN Region" ;
+    rdfs:domain ss:Moon ;
+    rdfs:range ss:Region .
+
+ss:LOCATED_IN a rdf:Property ;
+    rdfs:label "LOCATED_IN" ;
+    rdfs:comment "Direct spatial containment of a celestial body within a Solar System region" ;
+    rdfs:domain ss:CelestialBody ;
+    rdfs:range ss:Region .
+
+ss:NEXT_REGION a rdf:Property ;
+    rdfs:label "NEXT_REGION" ;
+    rdfs:comment "Outward radial ordering from one Solar System region to the adjacent outer region" ;
+    rdfs:domain ss:Region ;
+    rdfs:range ss:Region .
+
+ss:ORBITS a rdf:Property ;
+    rdfs:label "ORBITS" ;
+    rdfs:comment "Direct gravitational orbital relationship between two celestial bodies" ;
+    rdfs:domain ss:CelestialBody ;
+    rdfs:range ss:CelestialBody .
+
+ss:ORBITS_SUN_INDIRECTLY a rdf:Property ;
+    rdfs:label "ORBITS_SUN_INDIRECTLY" ;
+    rdfs:comment "Inferred transitive heliocentric orbit derived from Moon ORBITS Planet and Planet ORBITS Star" ;
+    rdfs:domain ss:Moon ;
+    rdfs:range ss:Star .
+

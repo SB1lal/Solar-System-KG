@@ -1,0 +1,274 @@
+{
+  "task1_lpg": {
+    "node_count": 32,
+    "rel_count": 48,
+    "label_counts": [
+      {
+        "lbl": "DwarfPlanet",
+        "cnt": 2
+      },
+      {
+        "lbl": "Moon",
+        "cnt": 11
+      },
+      {
+        "lbl": "Planet",
+        "cnt": 8
+      },
+      {
+        "lbl": "Region",
+        "cnt": 4
+      },
+      {
+        "lbl": "SpaceMission",
+        "cnt": 6
+      },
+      {
+        "lbl": "Star",
+        "cnt": 1
+      }
+    ],
+    "rel_counts": [
+      {
+        "rel_type": "EXPLORED",
+        "cnt": 14
+      },
+      {
+        "rel_type": "LOCATED_IN",
+        "cnt": 10
+      },
+      {
+        "rel_type": "NEXT_REGION",
+        "cnt": 3
+      },
+      {
+        "rel_type": "ORBITS",
+        "cnt": 21
+      }
+    ],
+    "sample_lpg_jupiter_moons": [
+      "Callisto",
+      "Europa",
+      "Ganymede",
+      "Io"
+    ],
+    "before_indirect_sun_moons": []
+  },
+  "task2_ontology": {
+    "classes": [
+      {
+        "class_name": "CelestialBody",
+        "parent_class": null
+      },
+      {
+        "class_name": "DwarfPlanet",
+        "parent_class": "CelestialBody"
+      },
+      {
+        "class_name": "Moon",
+        "parent_class": "CelestialBody"
+      },
+      {
+        "class_name": "Planet",
+        "parent_class": "CelestialBody"
+      },
+      {
+        "class_name": "Region",
+        "parent_class": null
+      },
+      {
+        "class_name": "SpaceMission",
+        "parent_class": null
+      },
+      {
+        "class_name": "Star",
+        "parent_class": "CelestialBody"
+      }
+    ],
+    "properties": [
+      {
+        "property_name": "EXPLORED",
+        "domain": "SpaceMission",
+        "range": "CelestialBody"
+      },
+      {
+        "property_name": "INDIRECTLY_LOCATED_IN",
+        "domain": "Moon",
+        "range": "Region"
+      },
+      {
+        "property_name": "LOCATED_IN",
+        "domain": "CelestialBody",
+        "range": "Region"
+      },
+      {
+        "property_name": "NEXT_REGION",
+        "domain": "Region",
+        "range": "Region"
+      },
+      {
+        "property_name": "ORBITS",
+        "domain": "CelestialBody",
+        "range": "CelestialBody"
+      },
+      {
+        "property_name": "ORBITS_SUN_INDIRECTLY",
+        "domain": "Moon",
+        "range": "Star"
+      }
+    ]
+  },
+  "task2_linking_validation": {
+    "instance_counts": [
+      {
+        "ontology_class": "DwarfPlanet",
+        "instance_count": 2
+      },
+      {
+        "ontology_class": "Moon",
+        "instance_count": 11
+      },
+      {
+        "ontology_class": "Planet",
+        "instance_count": 8
+      },
+      {
+        "ontology_class": "Region",
+        "instance_count": 4
+      },
+      {
+        "ontology_class": "SpaceMission",
+        "instance_count": 6
+      },
+      {
+        "ontology_class": "Star",
+        "instance_count": 1
+      }
+    ],
+    "unlinked_nodes": [],
+    "violations_pre_inference": []
+  },
+  "task2_inference": {
+    "inferred_counts": [
+      {
+        "inferred_rel_type": "INDIRECTLY_LOCATED_IN",
+        "count": 11
+      },
+      {
+        "inferred_rel_type": "ORBITS_SUN_INDIRECTLY",
+        "count": 11
+      }
+    ],
+    "after_indirect_moons": [
+      {
+        "moon": "Callisto",
+        "via_planet": "Jupiter",
+        "inferred": true
+      },
+      {
+        "moon": "Deimos",
+        "via_planet": "Mars",
+        "inferred": true
+      },
+      {
+        "moon": "Enceladus",
+        "via_planet": "Saturn",
+        "inferred": true
+      },
+      {
+        "moon": "Europa",
+        "via_planet": "Jupiter",
+        "inferred": true
+      },
+      {
+        "moon": "Ganymede",
+        "via_planet": "Jupiter",
+        "inferred": true
+      },
+      {
+        "moon": "Io",
+        "via_planet": "Jupiter",
+        "inferred": true
+      },
+      {
+        "moon": "Moon",
+        "via_planet": "Earth",
+        "inferred": true
+      },
+      {
+        "moon": "Phobos",
+        "via_planet": "Mars",
+        "inferred": true
+      },
+      {
+        "moon": "Rhea",
+        "via_planet": "Saturn",
+        "inferred": true
+      },
+      {
+        "moon": "Titan",
+        "via_planet": "Saturn",
+        "inferred": true
+      },
+      {
+        "moon": "Triton",
+        "via_planet": "Neptune",
+        "inferred": true
+      }
+    ],
+    "validation_audit": [
+      {
+        "rel_type": "EXPLORED",
+        "expected_domain": "SpaceMission",
+        "expected_range": "CelestialBody",
+        "checked_edges": 14,
+        "valid_edges": 14,
+        "violations": 0
+      },
+      {
+        "rel_type": "INDIRECTLY_LOCATED_IN",
+        "expected_domain": "Moon",
+        "expected_range": "Region",
+        "checked_edges": 11,
+        "valid_edges": 11,
+        "violations": 0
+      },
+      {
+        "rel_type": "LOCATED_IN",
+        "expected_domain": "CelestialBody",
+        "expected_range": "Region",
+        "checked_edges": 10,
+        "valid_edges": 10,
+        "violations": 0
+      },
+      {
+        "rel_type": "NEXT_REGION",
+        "expected_domain": "Region",
+        "expected_range": "Region",
+        "checked_edges": 3,
+        "valid_edges": 3,
+        "violations": 0
+      },
+      {
+        "rel_type": "ORBITS",
+        "expected_domain": "CelestialBody",
+        "expected_range": "CelestialBody",
+        "checked_edges": 21,
+        "valid_edges": 21,
+        "violations": 0
+      },
+      {
+        "rel_type": "ORBITS_SUN_INDIRECTLY",
+        "expected_domain": "Moon",
+        "expected_range": "Star",
+        "checked_edges": 11,
+        "valid_edges": 11,
+        "violations": 0
+      }
+    ],
+    "final_kg_totals": {
+      "total_nodes": 45,
+      "total_rels": 118
+    }
+  }
+}

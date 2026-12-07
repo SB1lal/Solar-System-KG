@@ -1,0 +1,50 @@
+{
+  "access_date": "2026-12-07",
+  "word_count": 2922,
+  "estimated_pages": 5.8,
+  "entity_coverage": "32/32",
+  "missing_entities": [],
+  "primary": {
+    "title": "Solar System",
+    "url": "https://en.wikipedia.org/wiki/Solar_System",
+    "revid": 1386839267,
+    "timestamp": "2026-11-20T23:07:31Z"
+  },
+  "supplementals": [
+    {
+      "title": "Ceres (dwarf planet)",
+      "url": "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)",
+      "revid": 1389924036
+    },
+    {
+      "title": "Apollo 11",
+      "url": "https://en.wikipedia.org/wiki/Apollo_11",
+      "revid": 1390033815
+    },
+    {
+      "title": "Voyager 1",
+      "url": "https://en.wikipedia.org/wiki/Voyager_1",
+      "revid": 1389642867
+    },
+    {
+      "title": "Voyager 2",
+      "url": "https://en.wikipedia.org/wiki/Voyager_2",
+      "revid": 1388607717
+    },
+    {
+      "title": "Cassini\u2013Huygens",
+      "url": "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens",
+      "revid": 1388209805
+    },
+    {
+      "title": "New Horizons",
+      "url": "https://en.wikipedia.org/wiki/New_Horizons",
+      "revid": 1388822173
+    },
+    {
+      "title": "Juno (spacecraft)",
+      "url": "https://en.wikipedia.org/wiki/Juno_(spacecraft)",
+      "revid": 1389995798
+    }
+  ]
+}

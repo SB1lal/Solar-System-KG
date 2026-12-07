@@ -1,0 +1,310 @@
+[
+  {
+    "question": "Tell me about Europa, including its diameter, orbital period, discovery year, and notable feature.",
+    "question_type": "Entity information",
+    "generated_cypher": "MATCH (m:Moon {name: 'Europa'})\nRETURN m.name AS name, m.diameter_km AS diameter_km, m.orbital_period_days AS orbital_period_days, m.discovery_year AS discovery_year, m.notable_feature AS notable_feature",
+    "raw_results": [
+      {
+        "name": "Europa",
+        "diameter_km": 3122,
+        "orbital_period_days": 3.55,
+        "discovery_year": 1610,
+        "notable_feature": "Icy crust covering a subsurface liquid water ocean"
+      }
+    ],
+    "provenance": "explicit",
+    "answer": "Europa is a moon with a diameter of 3,122 km and an orbital period of 3.55 days, and it was discovered in the year 1610. Its notable feature is an icy crust covering a subsurface liquid water ocean. \n\nProvenance: This answer comes from explicit facts stored directly in the Knowledge Graph.",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T1",
+    "expected_provenance": "explicit"
+  },
+  {
+    "question": "What is the relationship between Cassini-Huygens and Titan?",
+    "question_type": "Relationship",
+    "generated_cypher": "MATCH (m:SpaceMission {name: 'Cassini-Huygens'})-[r]->(t {name: 'Titan'})\nRETURN type(r) AS rel_type, r.year AS year, coalesce(r.inferred, false) AS is_inferred",
+    "raw_results": [
+      {
+        "rel_type": "EXPLORED",
+        "year": 2005,
+        "is_inferred": false
+      }
+    ],
+    "provenance": "explicit",
+    "answer": "The space mission Cassini-Huygens explored Titan in the year 2005.\n\nProvenance: This answer comes from explicit facts stored directly in the Knowledge Graph.",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T2",
+    "expected_provenance": "explicit"
+  },
+  {
+    "question": "Does Europa indirectly orbit the Sun, and via which planet?",
+    "question_type": "Relationship",
+    "generated_cypher": "MATCH (m:Moon {name: 'Europa'})-[r:ORBITS_SUN_INDIRECTLY]->(s:Star)\nRETURN m.name AS moon_name, s.name AS star_name, r.inferred AS is_inferred, r.via_planet AS via_planet",
+    "raw_results": [
+      {
+        "moon_name": "Europa",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      }
+    ],
+    "provenance": "inferred",
+    "answer": "Yes, Europa indirectly orbits the Sun via the planet Jupiter. \n\nProvenance: This answer was produced by the graph's inference rule (`inferred: true`).",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T3",
+    "expected_provenance": "inferred"
+  },
+  {
+    "question": "Which planets are located in the Outer Solar System?",
+    "question_type": "Listing",
+    "generated_cypher": "MATCH (p:Planet)-[r:LOCATED_IN]->(reg:Region {name: 'Outer Solar System'})\nRETURN p.name AS planet_name, reg.name AS region_name, type(r) AS rel_type, coalesce(r.inferred, false) AS is_inferred\nORDER BY p.order_from_sun",
+    "raw_results": [
+      {
+        "planet_name": "Jupiter",
+        "region_name": "Outer Solar System",
+        "rel_type": "LOCATED_IN",
+        "is_inferred": false
+      },
+      {
+        "planet_name": "Saturn",
+        "region_name": "Outer Solar System",
+        "rel_type": "LOCATED_IN",
+        "is_inferred": false
+      },
+      {
+        "planet_name": "Uranus",
+        "region_name": "Outer Solar System",
+        "rel_type": "LOCATED_IN",
+        "is_inferred": false
+      },
+      {
+        "planet_name": "Neptune",
+        "region_name": "Outer Solar System",
+        "rel_type": "LOCATED_IN",
+        "is_inferred": false
+      }
+    ],
+    "provenance": "explicit",
+    "answer": "The planets located in the Outer Solar System are Jupiter, Saturn, Uranus, and Neptune. \n\nProvenance: This answer comes from explicit facts stored directly in the Knowledge Graph.",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T4",
+    "expected_provenance": "explicit"
+  },
+  {
+    "question": "Which moons indirectly orbit the Sun?",
+    "question_type": "Listing",
+    "generated_cypher": "MATCH (m:Moon)-[r:ORBITS_SUN_INDIRECTLY]->(s:Star)\nRETURN m.name AS moon_name, s.name AS star_name, r.inferred AS is_inferred, r.via_planet AS via_planet",
+    "raw_results": [
+      {
+        "moon_name": "Moon",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Earth"
+      },
+      {
+        "moon_name": "Phobos",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Mars"
+      },
+      {
+        "moon_name": "Deimos",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Mars"
+      },
+      {
+        "moon_name": "Io",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Europa",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Ganymede",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Callisto",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Titan",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Saturn"
+      },
+      {
+        "moon_name": "Enceladus",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Saturn"
+      },
+      {
+        "moon_name": "Rhea",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Saturn"
+      },
+      {
+        "moon_name": "Triton",
+        "star_name": "Sun",
+        "is_inferred": true,
+        "via_planet": "Neptune"
+      }
+    ],
+    "provenance": "inferred",
+    "answer": "Based on the Knowledge Graph, the moons that indirectly orbit the Sun are the Moon (via Earth), Phobos and Deimos (via Mars), Io, Europa, Ganymede, and Callisto (via Jupiter), Titan, Enceladus, and Rhea (via Saturn), and Triton (via Neptune). \n\nProvenance: This answer was produced by the graph's inference rule (`ORBITS_SUN_INDIRECTLY`, `inferred: true`).",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T5",
+    "expected_provenance": "inferred"
+  },
+  {
+    "question": "Which moons are indirectly located in the Outer Solar System?",
+    "question_type": "Listing",
+    "generated_cypher": "MATCH (m:Moon)-[r:INDIRECTLY_LOCATED_IN]->(reg:Region {name: 'Outer Solar System'})\nRETURN m.name AS moon_name, reg.name AS region_name, r.inferred AS is_inferred, r.via_planet AS via_planet",
+    "raw_results": [
+      {
+        "moon_name": "Io",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Europa",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Ganymede",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Callisto",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Jupiter"
+      },
+      {
+        "moon_name": "Titan",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Saturn"
+      },
+      {
+        "moon_name": "Enceladus",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Saturn"
+      },
+      {
+        "moon_name": "Rhea",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Saturn"
+      },
+      {
+        "moon_name": "Triton",
+        "region_name": "Outer Solar System",
+        "is_inferred": true,
+        "via_planet": "Neptune"
+      }
+    ],
+    "provenance": "inferred",
+    "answer": "The moons indirectly located in the Outer Solar System are Io, Europa, Ganymede, and Callisto (via Jupiter); Titan, Enceladus, and Rhea (via Saturn); and Triton (via Neptune). \n\nProvenance: This answer was produced by the graph's inference rule (`inferred: true`).",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T6",
+    "expected_provenance": "inferred"
+  },
+  {
+    "question": "How can one get from Europa to the Kuiper Belt in the Solar System graph?",
+    "question_type": "Path-finding",
+    "generated_cypher": "MATCH p = shortestPath((m:Moon {name: 'Europa'})-[:ORBITS|LOCATED_IN|EXPLORED|NEXT_REGION|ORBITS_SUN_INDIRECTLY|INDIRECTLY_LOCATED_IN*..6]-(r:Region {name: 'Kuiper Belt'}))\nRETURN [n IN nodes(p) | n.name] AS path_nodes, [rel IN relationships(p) | type(rel)] AS path_rels, [rel IN relationships(p) | coalesce(rel.inferred, false)] AS rel_inferred_flags",
+    "raw_results": [
+      {
+        "path_nodes": [
+          "Europa",
+          "Outer Solar System",
+          "Kuiper Belt"
+        ],
+        "path_rels": [
+          "INDIRECTLY_LOCATED_IN",
+          "NEXT_REGION"
+        ],
+        "rel_inferred_flags": [
+          true,
+          false
+        ]
+      }
+    ],
+    "provenance": "mixed (explicit + inferred)",
+    "answer": "To get from Europa to the Kuiper Belt in the Solar System graph, the path goes from Europa through the \"Outer Solar System\" via an indirect location relationship, and then to the \"Kuiper Belt\" via the next region relationship. \n\nProvenance: This answer combines explicit graph facts with relationships produced by the graph's inference rules (`inferred: true`).",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T7",
+    "expected_provenance": "explicit / mixed"
+  },
+  {
+    "question": "Compare the number of moons of Jupiter and Saturn.",
+    "question_type": "Comparison",
+    "generated_cypher": "MATCH (p:Planet)\nWHERE p.name IN ['Jupiter', 'Saturn']\nOPTIONAL MATCH (m:Moon)-[:ORBITS]->(p)\nWITH p, count(m) AS modeled_moons_in_kg, collect(m.name) AS modeled_moon_names\nRETURN p.name AS planet,\n       p.known_moons_total AS total_known_moons,\n       modeled_moons_in_kg,\n       modeled_moon_names\nORDER BY p.order_from_sun ASC",
+    "raw_results": [
+      {
+        "planet": "Jupiter",
+        "total_known_moons": 115,
+        "modeled_moons_in_kg": 4,
+        "modeled_moon_names": [
+          "Io",
+          "Europa",
+          "Ganymede",
+          "Callisto"
+        ]
+      },
+      {
+        "planet": "Saturn",
+        "total_known_moons": 293,
+        "modeled_moons_in_kg": 3,
+        "modeled_moon_names": [
+          "Titan",
+          "Enceladus",
+          "Rhea"
+        ]
+      }
+    ],
+    "provenance": "explicit",
+    "answer": "Jupiter has a total of 115 known moons, with 4 explicitly modeled in the knowledge graph (Io, Europa, Ganymede, and Callisto). In comparison, Saturn has a total of 293 known moons, with 3 explicitly modeled in the knowledge graph (Titan, Enceladus, and Rhea). \n\nProvenance: This answer comes from explicit facts stored directly in the Knowledge Graph.",
+    "error": "Initial query failed and was auto-corrected. Original error: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: In a WITH/RETURN with DISTINCT or an aggregation, it is not possible to access variables declared before the WITH/RETURN: p (line 8, column 10 (offset: 262))\r\n\"ORDER BY p.order_from_sun ASC\"\r\n          ^} {gql_status: 42001} {gql_status_description: error: syntax error or access rule violation - invalid syntax}",
+    "initial_cypher_before_fix": "MATCH (p:Planet)\nWHERE p.name IN ['Jupiter', 'Saturn']\nOPTIONAL MATCH (m:Moon)-[:ORBITS]->(p)\nRETURN p.name AS planet,\n       p.known_moons_total AS total_known_moons,\n       count(m) AS modeled_moons_in_kg,\n       collect(m.name) AS modeled_moon_names\nORDER BY p.order_from_sun ASC",
+    "id": "T8",
+    "expected_provenance": "explicit"
+  },
+  {
+    "question": "Which space missions explored Mars?",
+    "question_type": "Hallucination Guard (Out-of-KG)",
+    "generated_cypher": "MATCH (m:SpaceMission)-[r:EXPLORED]->(p)\nWHERE p.name = 'Mars'\nRETURN m.name AS mission_name, m.agency AS agency, m.launch_year AS launch_year, m.mission_type AS mission_type, type(r) AS rel_type, coalesce(r.inferred, false) AS is_inferred\nORDER BY m.launch_year ASC",
+    "raw_results": [],
+    "provenance": "explicit",
+    "answer": "The Knowledge Graph does not contain any space missions recorded as having explored Mars in its current data.\n\nProvenance: This answer is based on the Neo4j query results, which returned no data for this question.",
+    "error": null,
+    "initial_cypher_before_fix": null,
+    "id": "T9",
+    "expected_provenance": "explicit (empty result)"
+  }
+]
